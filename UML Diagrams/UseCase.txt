@@ -1,0 +1,33 @@
+@startuml
+left to right direction
+actor "Пользователь" as U
+actor "Носимое устройство\n(wearable)" as W
+ 
+rectangle "Приложение мониторинга здоровья" {
+  usecase "Регистрация / вход" as UC1
+  usecase "Записать шаги" as UC2
+  usecase "Ввести шаги вручную" as UC2a
+  usecase "Задать цель по шагам" as UC3
+  usecase "Проанализировать сон" as UC4
+  usecase "Просмотреть дашборд\nи графики" as UC5
+  usecase "Синхронизировать данные\nс wearable" as UC6
+  usecase "Просмотреть историю" as UC7
+  usecase "Экспортировать отчёт" as UC8
+  usecase "Настроить профиль\nи уведомления" as UC9
+}
+ 
+U --> UC1
+U --> UC2
+U --> UC3
+U --> UC4
+U --> UC5
+U --> UC6
+U --> UC7
+U --> UC8
+U --> UC9
+UC2a .> UC2 : <<extend>>
+UC5 .> UC7 : <<include>>
+UC2 .> UC6 : <<include>>
+UC4 .> UC6 : <<include>>
+UC6 -- W
+@enduml
